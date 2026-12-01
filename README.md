@@ -1,4 +1,3 @@
-
 # Monetra — API de Gestão Financeira Pessoal
 
 API REST desenvolvida em Java 21 e Spring Boot para gerenciamento de finanças pessoais, permitindo controlar receitas, despesas, categorias, orçamentos e relatórios financeiros.
@@ -7,7 +6,9 @@ API REST desenvolvida em Java 21 e Spring Boot para gerenciamento de finanças p
 
 O Monetra é um projeto pessoal desenvolvido com o objetivo de aplicar conceitos de desenvolvimento backend, arquitetura em camadas, persistência de dados, autenticação e segurança de APIs REST.
 
-A aplicação permite que diferentes usuários gerenciem suas próprias informações financeiras, mantendo o isolamento dos dados e o controle de acesso por perfil.
+A aplicação permite que diferentes usuários gerenciem suas próprias informações financeiras, com isolamento dos dados e controle de acesso por perfil.
+
+**O projeto consiste em uma API REST backend, sem interface frontend.**
 
 ## Funcionalidades
 
@@ -24,15 +25,15 @@ A aplicação permite que diferentes usuários gerenciem suas próprias informa�
 ### Categorias
 
 - Consulta de categorias.
-- Cadastro de categorias.
-- Atualização de categorias.
-- Exclusão de categorias.
-- Controle administrativo das operações.
+- Busca por ID.
+- Cadastro, atualização e exclusão.
+- Controle administrativo das operações de escrita.
 
 ### Transações financeiras
 
 - Cadastro de receitas e despesas.
 - Consulta de transações.
+- Busca por ID.
 - Atualização e exclusão de registros.
 - Filtros por tipo, categoria e período.
 - Histórico de movimentações financeiras.
@@ -43,16 +44,17 @@ A aplicação permite que diferentes usuários gerenciem suas próprias informa�
 - Cadastro de orçamentos por categoria.
 - Definição de limites financeiros.
 - Organização por mês e ano.
-- Consulta e atualização de orçamentos.
-- Resumos de orçamentos por usuário.
+- Consulta, atualização e exclusão de orçamentos.
+- Resumo de orçamentos por mês e ano.
+- Controle de acesso aos registros de cada usuário.
 
 ### Relatórios
 
 - Relatórios financeiros mensais.
 - Resumo de receitas, despesas e saldo.
-- Relatórios de despesas por categoria.
-- Comparação entre períodos.
-- Exportação de relatórios em CSV.
+- Relatórios por categoria.
+- Comparação entre dois períodos.
+- Exportação de relatórios em arquivo CSV.
 
 ### Tratamento de erros e validações
 
@@ -83,7 +85,7 @@ O projeto utiliza uma organização em camadas:
 - **controller:** endpoints da API REST.
 - **dto:** objetos de transferência de dados.
 - **exception:** tratamento de exceções.
-- **model:** entidades da aplicação.
+- **model:** modelos da aplicação.
 - **repository:** acesso e persistência de dados.
 - **service:** regras de negócio e processamento.
 
@@ -92,7 +94,7 @@ O projeto utiliza uma organização em camadas:
 - Java 21 ou superior.
 - MySQL.
 - Git.
-- Maven (ou Maven Wrapper incluído no projeto).
+- Maven ou Maven Wrapper incluído no projeto.
 
 ## Configuração do ambiente
 
@@ -142,33 +144,76 @@ http://localhost:8080
 
 ## Principais endpoints
 
+### Usuários e autenticação
+
 | Método | Endpoint | Descrição |
 |---|---|---|
 | POST | `/usuarios` | Cadastro de usuário |
-| POST | `/auth/login` | Autenticação |
 | GET | `/usuarios` | Listagem administrativa |
-| GET | `/categorias` | Consulta de categorias |
-| POST | `/categorias` | Cadastro de categoria |
-| PUT | `/categorias/{id}` | Atualização de categoria |
-| DELETE | `/categorias/{id}` | Exclusão de categoria |
-| GET | `/transacoes` | Consulta de transações |
-| POST | `/transacoes` | Cadastro de transação |
-| PUT | `/transacoes/{id}` | Atualização de transação |
-| DELETE | `/transacoes/{id}` | Exclusão de transação |
-| GET | `/orcamentos` | Consulta de orçamentos |
-| POST | `/orcamentos` | Cadastro de orçamento |
-| PUT | `/orcamentos/{id}` | Atualização de orçamento |
-| DELETE | `/orcamentos/{id}` | Exclusão de orçamento |
-| GET | `/relatorios/mensal` | Relatório mensal |
-| GET | `/relatorios/categorias` | Relatório por categoria |
-| GET | `/relatorios/comparativo` | Comparação entre períodos |
-| GET | `/relatorios/exportar` | Exportação CSV |
+| POST | `/auth/login` | Autenticação e geração de token JWT |
 
-As rotas protegidas exigem autenticação por meio do cabeçalho:
+### Categorias
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/categorias` | Lista categorias |
+| GET | `/categorias/{id}` | Busca categoria por ID |
+| POST | `/categorias` | Cadastra categoria |
+| PUT | `/categorias/{id}` | Atualiza categoria |
+| DELETE | `/categorias/{id}` | Exclui categoria |
+
+### Transações
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/transacoes` | Lista transações |
+| GET | `/transacoes/{id}` | Busca transação por ID |
+| POST | `/transacoes` | Cadastra transação |
+| PUT | `/transacoes/{id}` | Atualiza transação |
+| DELETE | `/transacoes/{id}` | Exclui transação |
+
+Filtros disponíveis:
+
+- `tipo`
+- `categoriaId`
+- `dataInicial`
+- `dataFinal`
+
+Exemplo:
+
+```text
+/transacoes?tipo=despesa&categoriaId=10&dataInicial=2026-11-01&dataFinal=2026-11-30
+```
+
+### Orçamentos
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/orcamentos` | Lista orçamentos |
+| GET | `/orcamentos/{id}` | Busca orçamento por ID |
+| POST | `/orcamentos` | Cadastra orçamento |
+| PUT | `/orcamentos/{id}` | Atualiza orçamento |
+| DELETE | `/orcamentos/{id}` | Exclui orçamento |
+| GET | `/orcamentos/resumo?mes=11&ano=2026` | Consulta resumo mensal |
+
+### Relatórios
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/relatorios/mensal?mes=11&ano=2026` | Relatório financeiro mensal |
+| GET | `/relatorios/categorias?mes=11&ano=2026` | Relatório por categoria |
+| GET | `/relatorios/comparativo?mes1=10&ano1=2026&mes2=11&ano2=2026` | Comparação entre períodos |
+| GET | `/relatorios/exportar?mes=11&ano=2026` | Exportação de relatório CSV |
+
+## Autenticação
+
+As rotas protegidas exigem um token JWT no cabeçalho da requisição:
 
 ```http
 Authorization: Bearer SEU_TOKEN_JWT
 ```
+
+O cadastro de usuários e o login são endpoints públicos. As demais operações seguem as regras de autenticação e autorização configuradas no Spring Security.
 
 ## Testes
 
@@ -180,7 +225,7 @@ Para executar os testes automatizados:
 
 ## Objetivo do projeto
 
-Este projeto faz parte do meu portfólio de desenvolvimento backend e representa a aplicação prática de conhecimentos em Java, Spring Boot, APIs REST, bancos de dados relacionais, autenticação e segurança.
+Este projeto faz parte do meu portfólio de desenvolvimento backend e representa a aplicação prática de conhecimentos em Java, Spring Boot, APIs REST, bancos de dados relacionais, autenticação, segurança e organização de aplicações em camadas.
 
 ## Autor
 
