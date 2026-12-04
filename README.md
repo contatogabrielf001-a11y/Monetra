@@ -1,19 +1,18 @@
-# Monetra — API de Gestão Financeira Pessoal
+# Monetra — Sistema de Gestão Financeira Pessoal
 
-API REST desenvolvida em Java 21 e Spring Boot para gerenciamento de finanças pessoais, permitindo controlar receitas, despesas, categorias, orçamentos e relatórios financeiros.
+Aplicação web de gestão financeira pessoal desenvolvida com Java 21, Spring Boot, MySQL, HTML, CSS e JavaScript.
+
+O Monetra permite controlar receitas, despesas, categorias e orçamentos, além de acompanhar relatórios financeiros por meio de uma interface web integrada a uma API REST.
 
 ## Sobre o projeto
 
-O Monetra é um projeto pessoal desenvolvido com o objetivo de aplicar conceitos de desenvolvimento backend, arquitetura em camadas, persistência de dados, autenticação e segurança de APIs REST.
+O Monetra é um projeto pessoal desenvolvido para aplicar conhecimentos de desenvolvimento backend e frontend, arquitetura em camadas, persistência de dados, autenticação e segurança de APIs REST.
 
-A aplicação permite que diferentes usuários gerenciem suas próprias informações financeiras, com isolamento dos dados e controle de acesso por perfil.
-
-**O projeto consiste em uma API REST backend, sem interface frontend.**
+A aplicação possui uma interface web para interação com as funcionalidades financeiras e um backend responsável pelas regras de negócio, autenticação e comunicação com o banco de dados.
 
 ## Funcionalidades
 
 ### Autenticação e segurança
-
 - Cadastro de usuários.
 - Login com e-mail e senha.
 - Autenticação utilizando JWT.
@@ -22,15 +21,19 @@ A aplicação permite que diferentes usuários gerenciem suas próprias informa�
 - Proteção de endpoints com Spring Security.
 - Isolamento dos dados financeiros por usuário.
 
-### Categorias
+### Dashboard
+- Visualização do resumo financeiro.
+- Acompanhamento de receitas e despesas.
+- Consulta do saldo financeiro.
+- Gráficos para acompanhamento das movimentações.
 
+### Categorias
 - Consulta de categorias.
 - Busca por ID.
 - Cadastro, atualização e exclusão.
 - Controle administrativo das operações de escrita.
 
 ### Transações financeiras
-
 - Cadastro de receitas e despesas.
 - Consulta de transações.
 - Busca por ID.
@@ -40,16 +43,15 @@ A aplicação permite que diferentes usuários gerenciem suas próprias informa�
 - Controle de acesso aos registros de cada usuário.
 
 ### Orçamentos
-
 - Cadastro de orçamentos por categoria.
 - Definição de limites financeiros.
 - Organização por mês e ano.
 - Consulta, atualização e exclusão de orçamentos.
 - Resumo de orçamentos por mês e ano.
+- Acompanhamento dos valores utilizados e disponíveis.
 - Controle de acesso aos registros de cada usuário.
 
 ### Relatórios
-
 - Relatórios financeiros mensais.
 - Resumo de receitas, despesas e saldo.
 - Relatórios por categoria.
@@ -57,15 +59,27 @@ A aplicação permite que diferentes usuários gerenciem suas próprias informa�
 - Exportação de relatórios em arquivo CSV.
 
 ### Tratamento de erros e validações
-
 - Validação de dados de entrada.
 - Tratamento global de exceções.
 - Respostas HTTP apropriadas.
 - Mensagens de erro padronizadas.
 - Ocultação de informações internas da aplicação.
 
+## Interface da aplicação
+
+O frontend foi desenvolvido com HTML, CSS e JavaScript, integrado aos endpoints da API REST.
+
+A aplicação disponibiliza as seguintes páginas:
+- Login.
+- Dashboard.
+- Transações.
+- Categorias.
+- Orçamentos.
+- Relatórios.
+
 ## Tecnologias utilizadas
 
+### Backend
 - Java 21
 - Spring Boot 4.1.2
 - Spring Web MVC
@@ -77,9 +91,20 @@ A aplicação permite que diferentes usuários gerenciem suas próprias informa�
 - BCrypt
 - Maven
 
+### Frontend
+- HTML5
+- CSS3
+- JavaScript
+
+### Ferramentas
+- Git
+- GitHub
+- Visual Studio Code
+- MySQL
+
 ## Arquitetura do projeto
 
-O projeto utiliza uma organização em camadas:
+O backend utiliza uma organização em camadas:
 
 - **config:** configurações de segurança e autenticação.
 - **controller:** endpoints da API REST.
@@ -88,6 +113,8 @@ O projeto utiliza uma organização em camadas:
 - **model:** modelos da aplicação.
 - **repository:** acesso e persistência de dados.
 - **service:** regras de negócio e processamento.
+
+O frontend está organizado em arquivos HTML, CSS e JavaScript dentro de `src/main/resources/static`.
 
 ## Requisitos para execução
 
@@ -136,7 +163,13 @@ No Windows, execute:
 
 A aplicação utiliza a porta 8080 por padrão.
 
-Endereço base:
+**Interface web:**
+
+```text
+http://localhost:8080/login.html
+```
+
+**Endereço base da API:**
 
 ```text
 http://localhost:8080
@@ -173,7 +206,6 @@ http://localhost:8080
 | DELETE | `/transacoes/{id}` | Exclui transação |
 
 Filtros disponíveis:
-
 - `tipo`
 - `categoriaId`
 - `dataInicial`
@@ -225,10 +257,12 @@ Para executar os testes automatizados:
 
 ## Objetivo do projeto
 
-Este projeto faz parte do meu portfólio de desenvolvimento backend e representa a aplicação prática de conhecimentos em Java, Spring Boot, APIs REST, bancos de dados relacionais, autenticação, segurança e organização de aplicações em camadas.
+O Monetra faz parte do meu portfólio de desenvolvimento de software e representa a aplicação prática de conhecimentos em Java, Spring Boot, APIs REST, bancos de dados relacionais, autenticação, segurança, JavaScript e desenvolvimento de interfaces web.
 
 ## Autor
 
 **Gabriel Farias da Silva**
 
 GitHub: [contatogabrielf001-a11y](https://github.com/contatogabrielf001-a11y)
+
+Repositório: [Monetra](https://github.com/contatogabrielf001-a11y/Monetra)
