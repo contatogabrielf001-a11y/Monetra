@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monetra | Dashboard</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard-page">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h1>Monetra</h1>
+            <span>PERSONAL FINANCE</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="/index.html" class="nav-link active">Dashboard</a>
+            <a href="/transacoes.html" class="nav-link">Transações</a>
+            <a href="/orcamentos.html" class="nav-link">Orçamentos</a>
+            <a href="/categorias.html" class="nav-link">Categorias</a>
+            <a href="/relatorios.html" class="nav-link">Relatórios</a>
+        </nav>
+
+        <button id="logoutButton" class="logout-button">
+            Sair da conta
+        </button>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <span class="dashboard-eyebrow">VISÃO GERAL</span>
+                <h2>Dashboard</h2>
+                <p>Acompanhe a saúde das suas finanças.</p>
+            </div>
+            <span class="user-label">Minha conta</span>
+        </header>
+
+        <section class="summary-section">
+            <article class="summary-card">
+                <span>Receitas do mês</span>
+                <h3 id="totalReceitas">Carregando...</h3>
+                <small id="comparacaoReceitas" class="comparison-indicator">
+                    Comparando com mês anterior...
+                </small>
+            </article>
+
+            <article class="summary-card">
+                <span>Despesas do mês</span>
+                <h3 id="totalDespesas">Carregando...</h3>
+                <small id="comparacaoDespesas" class="comparison-indicator">
+                    Comparando com mês anterior...
+                </small>
+            </article>
+
+            <article class="summary-card">
+                <span>Saldo mensal</span>
+                <h3 id="saldoTotal">Carregando...</h3>
+                <small id="comparacaoSaldo" class="comparison-indicator">
+                    Comparando com mês anterior...
+                </small>
+            </article>
+        </section>
+
+        <section class="charts-grid">
+
+            <article class="dashboard-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Fluxo financeiro</h3>
+                        <span class="period-label">Receitas e despesas do mês</span>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="financialChart"></canvas>
+                </div>
+            </article>
+
+            <article class="dashboard-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Despesas por categoria</h3>
+                        <span class="period-label">Distribuição dos seus gastos</span>
+                    </div>
+                </div>
+
+                <div class="category-chart-container">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+
+                <div id="categoryLegend" class="category-legend"></div>
+            </article>
+
+        </section>
+
+        <section class="dashboard-panel transactions-panel">
+            <div class="panel-header">
+                <div>
+                    <h3>Transações recentes</h3>
+                    <span class="period-label">Movimentações da sua conta</span>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Descrição</th>
+                            <th>Categoria</th>
+                            <th>Valor</th>
+                            <th>Data</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionsTable">
+                        <tr>
+                            <td colspan="4">Carregando transações...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="dashboard-footer">
+            Monetra — Gestão financeira pessoal
+        </footer>
+
+    </main>
+
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

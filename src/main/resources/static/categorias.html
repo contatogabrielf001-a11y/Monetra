@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monetra | Categorias</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<div class="dashboard-page">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h1>Monetra</h1>
+            <span>PERSONAL FINANCE</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="/index.html" class="nav-link">Dashboard</a>
+            <a href="/transacoes.html" class="nav-link">Transações</a>
+            <a href="/orcamentos.html" class="nav-link">Orçamentos</a>
+            <a href="/categorias.html" class="nav-link active">Categorias</a>
+            <a href="/relatorios.html" class="nav-link">Relatórios</a>
+        </nav>
+
+        <button class="logout-button" id="logoutButton">
+            Sair da conta
+        </button>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <span class="dashboard-eyebrow">ORGANIZAÇÃO FINANCEIRA</span>
+                <h2>Categorias</h2>
+                <p>Organize suas receitas e despesas por categoria.</p>
+            </div>
+        </header>
+
+        <section class="transactions-toolbar">
+            <div>
+                <h3>Suas categorias</h3>
+                <p>Gerencie as categorias utilizadas nas suas movimentações.</p>
+            </div>
+
+            <button id="newCategoryButton" class="primary-button">
+                + Nova categoria
+            </button>
+        </section>
+
+        <section class="dashboard-panel transaction-form-panel"
+                 id="categoryFormPanel"
+                 hidden>
+
+            <div class="panel-header">
+                <h3 id="categoryFormTitle">Nova categoria</h3>
+
+                <button type="button"
+                        id="closeCategoryFormButton"
+                        class="secondary-button">
+                    Fechar
+                </button>
+            </div>
+
+            <form id="categoryForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="categoryName">Nome da categoria</label>
+                        <input
+                            type="text"
+                            id="categoryName"
+                            placeholder="Ex.: Alimentação"
+                            maxlength="100"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categoryType">Tipo</label>
+                        <select id="categoryType" required>
+                            <option value="">Selecione</option>
+                            <option value="despesa">Despesa</option>
+                            <option value="entrada">Entrada</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <p id="categoryFormMessage" class="form-message"></p>
+
+                <div class="form-actions">
+                    <button type="submit"
+                            id="saveCategoryButton"
+                            class="primary-button">
+                        Salvar categoria
+                    </button>
+
+                    <button type="button"
+                            id="cancelCategoryButton"
+                            class="secondary-button">
+                        Cancelar
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <section class="dashboard-panel">
+
+            <div class="panel-header">
+                <div>
+                    <h3>Lista de categorias</h3>
+                    <p>Consulte e gerencie suas categorias cadastradas.</p>
+                </div>
+
+                <span id="categoryCount">0 categorias</span>
+            </div>
+
+            <div id="categoriesList" class="categories-list">
+                <p>Carregando categorias...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="/js/categorias.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monetra | Orçamentos</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<div class="dashboard-page">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h1>Monetra</h1>
+            <span>PERSONAL FINANCE</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="/index.html" class="nav-link">Dashboard</a>
+            <a href="/transacoes.html" class="nav-link">Transações</a>
+            <a href="/orcamentos.html" class="nav-link active">Orçamentos</a>
+            <a href="/categorias.html" class="nav-link">Categorias</a>
+            <a href="/relatorios.html" class="nav-link">Relatórios</a>
+        </nav>
+
+        <button class="logout-button" id="logoutButton">
+            Sair da conta
+        </button>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <span class="dashboard-eyebrow">PLANEJAMENTO FINANCEIRO</span>
+                <h2>Orçamentos</h2>
+                <p>Planeje seus limites e acompanhe seus gastos mensais.</p>
+            </div>
+        </header>
+
+        <section class="transactions-toolbar">
+            <div>
+                <h3>Seus orçamentos</h3>
+                <p>Organize seus gastos por categoria e mantenha o controle.</p>
+            </div>
+
+            <button id="newBudgetButton" class="primary-button">
+                + Novo orçamento
+            </button>
+        </section>
+
+        <section class="dashboard-panel transaction-form-panel"
+                 id="budgetFormPanel"
+                 hidden>
+
+            <div class="panel-header">
+                <h3 id="budgetFormTitle">Novo orçamento</h3>
+
+                <button type="button"
+                        id="closeBudgetFormButton"
+                        class="secondary-button">
+                    Cancelar
+                </button>
+            </div>
+
+            <form id="budgetForm">
+
+                <div class="transaction-form-grid">
+
+                    <div class="form-group">
+                        <label for="budgetCategory">Categoria</label>
+                        <select id="budgetCategory" required>
+                            <option value="">Selecione uma categoria</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="budgetLimit">Limite mensal (R$)</label>
+                        <input type="number"
+                               id="budgetLimit"
+                               min="0.01"
+                               step="0.01"
+                               placeholder="0,00"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="budgetMonth">Mês</label>
+                        <select id="budgetMonth" required>
+                            <option value="1">Janeiro</option>
+                            <option value="2">Fevereiro</option>
+                            <option value="3">Março</option>
+                            <option value="4">Abril</option>
+                            <option value="5">Maio</option>
+                            <option value="6">Junho</option>
+                            <option value="7">Julho</option>
+                            <option value="8">Agosto</option>
+                            <option value="9">Setembro</option>
+                            <option value="10">Outubro</option>
+                            <option value="11">Novembro</option>
+                            <option value="12">Dezembro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="budgetYear">Ano</label>
+                        <input type="number"
+                               id="budgetYear"
+                               min="2020"
+                               required>
+                    </div>
+
+                </div>
+
+                <p id="budgetFormMessage"
+                   class="message"
+                   aria-live="polite"></p>
+
+                <div class="transaction-form-actions">
+                    <button type="submit"
+                            id="saveBudgetButton"
+                            class="primary-button">
+                        Salvar orçamento
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <section class="transaction-summary-grid">
+
+            <div class="transaction-summary-card balance">
+                <span>Limite total</span>
+                <strong id="totalBudgetLimit">R$ 0,00</strong>
+                <small>Orçamento planejado</small>
+            </div>
+
+            <div class="transaction-summary-card expense">
+                <span>Total utilizado</span>
+                <strong id="totalBudgetSpent">R$ 0,00</strong>
+                <small>Despesas no período</small>
+            </div>
+
+            <div class="transaction-summary-card income">
+                <span>Disponível</span>
+                <strong id="totalBudgetAvailable">R$ 0,00</strong>
+                <small>Saldo dos orçamentos</small>
+            </div>
+
+        </section>
+
+        <section class="dashboard-panel transactions-panel">
+
+            <div class="panel-header">
+                <div>
+                    <h3>Acompanhamento mensal</h3>
+                    <span id="budgetCount">Carregando orçamentos...</span>
+                </div>
+            </div>
+
+            <div class="transaction-filters">
+
+                <div class="form-group">
+                    <label for="filterBudgetMonth">Mês</label>
+                    <select id="filterBudgetMonth">
+                        <option value="1">Janeiro</option>
+                        <option value="2">Fevereiro</option>
+                        <option value="3">Março</option>
+                        <option value="4">Abril</option>
+                        <option value="5">Maio</option>
+                        <option value="6">Junho</option>
+                        <option value="7">Julho</option>
+                        <option value="8">Agosto</option>
+                        <option value="9">Setembro</option>
+                        <option value="10">Outubro</option>
+                        <option value="11">Novembro</option>
+                        <option value="12">Dezembro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="filterBudgetYear">Ano</label>
+                    <input type="number"
+                           id="filterBudgetYear"
+                           min="2020">
+                </div>
+
+                <button id="filterBudgetButton"
+                        class="primary-button">
+                    Consultar
+                </button>
+
+            </div>
+
+            <div id="budgetsList" class="budgets-list">
+                <p class="empty-transactions">
+                    Carregando orçamentos...
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="/js/orcamentos.js"></script>
+
+</body>
+</html>

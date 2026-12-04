@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monetra | Relatórios</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <div class="dashboard-page">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <h1>Monetra</h1>
+                <span>Personal Finance</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="/index.html" class="nav-link">Dashboard</a>
+                <a href="/transacoes.html" class="nav-link">Transações</a>
+                <a href="/orcamentos.html" class="nav-link">Orçamentos</a>
+                <a href="/categorias.html" class="nav-link">Categorias</a>
+                <a href="/relatorios.html" class="nav-link active">Relatórios</a>
+            </nav>
+
+            <button id="logoutButton" class="logout-button">
+                 Sair da conta
+                </button>
+
+        </aside>
+
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+                <div>
+                    <h2>Relatórios</h2>
+                    <p>Acompanhe e analise sua vida financeira.</p>
+                </div>
+            </header>
+
+            <section class="content-section">
+
+                <!-- RELATÓRIO MENSAL -->
+                <div class="section-heading">
+                    <div>
+                        <h3>Relatório mensal</h3>
+                        <p>Consulte suas receitas, despesas e saldo.</p>
+                    </div>
+                </div>
+
+                <div class="panel">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="reportMonth">Mês</label>
+                            <select id="reportMonth">
+                                <option value="1">Janeiro</option>
+                                <option value="2">Fevereiro</option>
+                                <option value="3">Março</option>
+                                <option value="4">Abril</option>
+                                <option value="5">Maio</option>
+                                <option value="6">Junho</option>
+                                <option value="7">Julho</option>
+                                <option value="8">Agosto</option>
+                                <option value="9">Setembro</option>
+                                <option value="10">Outubro</option>
+                                <option value="11">Novembro</option>
+                                <option value="12">Dezembro</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reportYear">Ano</label>
+                            <input type="number" id="reportYear" min="2000" max="2100">
+                        </div>
+
+                    </div>
+
+                    <button type="button" id="generateReportButton" class="primary-button">
+                        Gerar relatório
+                    </button>
+
+                    <button type="button" id="exportReportButton" class="secondary-button">
+                        Exportar CSV
+                    </button>
+
+                    <p id="reportMessage" class="form-message"></p>
+
+                </div>
+
+                <!-- RESULTADO MENSAL -->
+                <div id="monthlyReport" class="report-results" hidden>
+
+                    <div class="section-heading">
+                        <h3>Resultado do período</h3>
+                    </div>
+
+                    <div class="summary-grid">
+
+                        <div class="summary-card">
+                            <span>Total de receitas</span>
+                            <strong id="reportIncome">R$ 0,00</strong>
+                        </div>
+
+                        <div class="summary-card">
+                            <span>Total de despesas</span>
+                            <strong id="reportExpenses">R$ 0,00</strong>
+                        </div>
+
+                        <div class="summary-card">
+                            <span>Saldo do período</span>
+                            <strong id="reportBalance">R$ 0,00</strong>
+                        </div>
+
+                    </div>
+
+                    <!-- DESPESAS POR CATEGORIA -->
+                    <div class="panel">
+
+                        <div class="section-heading">
+                            <div>
+                                <h3>Despesas por categoria</h3>
+                                <p>Veja como seus gastos estão distribuídos.</p>
+                            </div>
+                        </div>
+
+                        <div id="categoryReport">
+                            <p>Gere um relatório para visualizar os dados.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- COMPARATIVO MENSAL -->
+                <div class="panel comparison-panel">
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>Comparativo mensal</h3>
+                            <p>Compare suas receitas e despesas entre dois períodos.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="compareMonth1">Primeiro mês</label>
+                            <select id="compareMonth1">
+                                <option value="1">Janeiro</option>
+                                <option value="2">Fevereiro</option>
+                                <option value="3">Março</option>
+                                <option value="4">Abril</option>
+                                <option value="5">Maio</option>
+                                <option value="6">Junho</option>
+                                <option value="7">Julho</option>
+                                <option value="8">Agosto</option>
+                                <option value="9">Setembro</option>
+                                <option value="10">Outubro</option>
+                                <option value="11">Novembro</option>
+                                <option value="12">Dezembro</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="compareYear1">Ano do primeiro mês</label>
+                            <input type="number" id="compareYear1" min="2000" max="2100">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="compareMonth2">Segundo mês</label>
+                            <select id="compareMonth2">
+                                <option value="1">Janeiro</option>
+                                <option value="2">Fevereiro</option>
+                                <option value="3">Março</option>
+                                <option value="4">Abril</option>
+                                <option value="5">Maio</option>
+                                <option value="6">Junho</option>
+                                <option value="7">Julho</option>
+                                <option value="8">Agosto</option>
+                                <option value="9">Setembro</option>
+                                <option value="10">Outubro</option>
+                                <option value="11">Novembro</option>
+                                <option value="12">Dezembro</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="compareYear2">Ano do segundo mês</label>
+                            <input type="number" id="compareYear2" min="2000" max="2100">
+                        </div>
+
+                    </div>
+
+                    <button type="button" id="compareReportButton" class="primary-button">
+                        Comparar períodos
+                    </button>
+
+                    <p id="comparisonMessage" class="form-message"></p>
+
+                    <div id="comparisonResults" hidden>
+
+                        <div class="summary-grid">
+
+                            <div class="summary-card">
+                                <span>Diferença nas receitas</span>
+                                <strong id="comparisonIncome">R$ 0,00</strong>
+                            </div>
+
+                            <div class="summary-card">
+                                <span>Diferença nas despesas</span>
+                                <strong id="comparisonExpenses">R$ 0,00</strong>
+                            </div>
+
+                        </div>
+
+                        <div id="comparisonDetails"></div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="/js/relatorios.js"></script>
+
+</body>
+</html>

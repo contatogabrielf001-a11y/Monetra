@@ -1,0 +1,238 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monetra | Transações</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard-page">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h1>Monetra</h1>
+            <span>PERSONAL FINANCE</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="/index.html" class="nav-link">Dashboard</a>
+            <a href="/transacoes.html" class="nav-link active">Transações</a>
+            <a href="/orcamentos.html" class="nav-link">Orçamentos</a>
+            <a href="/categorias.html" class="nav-link">Categorias</a>
+            <a href="/relatorios.html" class="nav-link">Relatórios</a>
+        </nav>
+
+        <button class="logout-button" id="logoutButton">
+            Sair da conta
+        </button>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <span class="dashboard-eyebrow">GESTÃO FINANCEIRA</span>
+                <h2>Transações</h2>
+                <p>Gerencie suas receitas e despesas.</p>
+            </div>
+        </header>
+
+        <section class="transactions-toolbar">
+            <div>
+                <h3>Suas movimentações</h3>
+                <p>Consulte, cadastre e organize suas transações.</p>
+            </div>
+
+            <button id="newTransactionButton" class="primary-button">
+                + Nova transação
+            </button>
+        </section>
+
+        <section class="dashboard-panel transaction-form-panel"
+                 id="transactionFormPanel"
+                 hidden>
+
+            <div class="panel-header">
+                <h3 id="formTitle">Nova transação</h3>
+                <button type="button" id="closeFormButton"
+                        class="secondary-button">Cancelar</button>
+            </div>
+
+            <form id="transactionForm">
+
+                <div class="transaction-form-grid">
+
+                    <div class="form-group">
+                        <label for="descricao">Descrição</label>
+                        <input type="text" id="descricao"
+                               maxlength="255"
+                               placeholder="Ex.: Compra no supermercado"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="valor">Valor (R$)</label>
+                        <input type="number" id="valor"
+                               min="0.01" step="0.01"
+                               placeholder="0,00" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tipo">Tipo</label>
+                        <select id="tipo" required>
+                            <option value="">Selecione</option>
+                            <option value="RECEITA">Receita</option>
+                            <option value="DESPESA">Despesa</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categoriaId">Categoria</label>
+                        <select id="categoriaId" required>
+                            <option value="">Selecione o tipo primeiro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="data">Data</label>
+                        <input type="date" id="data" required>
+                    </div>
+
+                </div>
+
+                <p id="formMessage" class="message" aria-live="polite"></p>
+
+                <div class="transaction-form-actions">
+                    <button type="submit" id="saveTransactionButton"
+                            class="primary-button">
+                        Salvar transação
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <section class="dashboard-panel transactions-panel">
+
+            <div class="panel-header">
+                <h3>Histórico de transações</h3>
+                <span id="transactionCount">Carregando...</span>
+            </div>
+
+
+<div class="transaction-summary-grid">
+
+    <div class="transaction-summary-card income">
+        <span>Total de receitas</span>
+        <strong id="summaryReceitas">R$ 0,00</strong>
+        <small>Entradas no período</small>
+    </div>
+
+    <div class="transaction-summary-card expense">
+        <span>Total de despesas</span>
+        <strong id="summaryDespesas">R$ 0,00</strong>
+        <small>Saídas no período</small>
+    </div>
+
+    <div class="transaction-summary-card balance">
+        <span>Saldo do período</span>
+        <strong id="summarySaldo">R$ 0,00</strong>
+        <small>Receitas menos despesas</small>
+    </div>
+
+</div>
+
+<div class="transaction-chart-panel">
+
+    <div class="panel-header">
+        <div>
+            <h3>Receitas x Despesas</h3>
+            <p>Comparativo das movimentações exibidas</p>
+        </div>
+    </div>
+
+            <div class="transaction-chart-container">
+            <canvas id="transactionsChart"></canvas>
+          </div>
+
+            </div>
+
+
+            <div class="transaction-filters">
+
+                <div class="form-group">
+                    <label for="filterTipo">Tipo</label>
+                    <select id="filterTipo">
+                        <option value="">Todos</option>
+                        <option value="RECEITA">Receitas</option>
+                        <option value="DESPESA">Despesas</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="filterCategoria">Categoria</label>
+                    <select id="filterCategoria">
+                        <option value="">Todas</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="filterDataInicial">Data inicial</label>
+                    <input type="date" id="filterDataInicial">
+                </div>
+
+                <div class="form-group">
+                    <label for="filterDataFinal">Data final</label>
+                    <input type="date" id="filterDataFinal">
+                </div>
+
+                <button id="filterButton" class="primary-button">
+                    Filtrar
+                </button>
+
+                <button id="clearFiltersButton" class="secondary-button">
+                    Limpar
+                </button>
+
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Descrição</th>
+                            <th>Categoria</th>
+                            <th>Tipo</th>
+                            <th>Data</th>
+                            <th>Valor</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transactionsTable">
+                        <tr>
+                            <td colspan="6" class="empty-transactions">
+                                Carregando transações...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="/js/transacoes.js"></script>
+
+</body>
+</html>
+```

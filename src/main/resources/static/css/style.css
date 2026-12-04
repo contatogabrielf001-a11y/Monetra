@@ -1,0 +1,1761 @@
+
+/* =========================================
+   MONETRA — IDENTIDADE VISUAL
+   Personal Finance Platform
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --green-dark: #102B27;
+    --green: #16745B;
+    --green-light: #E4F2EB;
+    --green-hover: #105B47;
+
+    --background: #F5F4EF;
+    --surface: #FFFFFF;
+    --text: #202C29;
+    --text-muted: #87918D;
+
+    --border: #E9EDE9;
+    --red: #D85C5C;
+    --red-light: #FCEDEC;
+
+    --radius: 18px;
+    --shadow: 0 8px 30px rgba(20, 45, 35, 0.045);
+}
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--background);
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* LOGIN */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    background:
+        radial-gradient(circle at 15% 20%, #DCEDE3 0, transparent 35%),
+        radial-gradient(circle at 85% 80%, #E5E9DA 0, transparent 35%),
+        var(--background);
+}
+
+.login-container {
+    width: 100%;
+    max-width: 430px;
+}
+
+.login-brand {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.login-brand h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    color: var(--green-dark);
+}
+
+.login-brand p {
+    color: var(--text-muted);
+    margin-top: 7px;
+    font-size: 14px;
+}
+
+.login-card {
+    background: var(--surface);
+    padding: 42px;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(16, 43, 39, 0.08);
+    border: 1px solid rgba(255,255,255,0.8);
+}
+
+.login-card h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.login-subtitle {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-top: 8px;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    outline: none;
+    background: #FAFBF9;
+    color: var(--text);
+    transition: 0.2s;
+}
+
+.form-group input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(22, 116, 91, 0.10);
+}
+
+.form-group input::placeholder {
+    color: #B4BDB8;
+}
+
+#loginButton {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 11px;
+    background: var(--green);
+    color: white;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+#loginButton:hover {
+    background: var(--green-hover);
+    transform: translateY(-1px);
+}
+
+#loginButton:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.message {
+    color: var(--red);
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.login-container footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+/* DASHBOARD — ESTRUTURA */
+
+.dashboard-page {
+    min-height: 100vh;
+    display: flex;
+}
+
+/* MENU LATERAL */
+
+.sidebar {
+    width: 255px;
+    min-height: 100vh;
+    padding: 32px 22px;
+    background: var(--green-dark);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.sidebar-brand {
+    padding: 0 12px 45px;
+}
+
+.sidebar-brand h1 {
+    font-family: 'Manrope', sans-serif;
+    color: #FFFFFF;
+    font-size: 31px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.sidebar-brand span {
+    display: block;
+    color: #8BB6A5;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-top: 4px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 15px;
+    color: #A9C1B7;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 11px;
+    transition: 0.2s;
+}
+
+.nav-link::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.7;
+}
+
+.nav-link:hover {
+    background: rgba(255,255,255,0.07);
+    color: white;
+}
+
+.nav-link.active {
+    color: #FFFFFF;
+    background: var(--green);
+}
+
+.nav-link.active::before {
+    background: #A7F3D0;
+    opacity: 1;
+}
+
+.logout-button {
+    margin-top: auto;
+    padding: 14px;
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 11px;
+    background: transparent;
+    color: #B9CEC4;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.logout-button:hover {
+    background: rgba(255,255,255,0.08);
+    color: white;
+}
+
+/* ÁREA PRINCIPAL */
+
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+    padding: 42px 48px;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 38px;
+}
+
+.dashboard-header h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--green-dark);
+}
+
+.dashboard-header p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.user-label {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 11px 17px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--green-dark);
+}
+
+/* IDENTIFICAÇÃO DO DASHBOARD */
+
+.dashboard-eyebrow {
+    display: block;
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.period-label {
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* CARDS FINANCEIROS */
+
+.summary-section {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.summary-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 27px;
+    min-height: 155px;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(20, 45, 35, 0.10);
+}
+
+.summary-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--green);
+}
+
+.summary-card span {
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.summary-card h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(21px, 2vw, 29px);
+    font-weight: 800;
+    color: var(--green-dark);
+    margin-top: 17px;
+    margin-bottom: 0;
+    letter-spacing: -0.8px;
+    overflow-wrap: anywhere;
+}
+
+.summary-card:nth-child(2)::before {
+    background: var(--red);
+}
+
+.summary-card:nth-child(2) h3 {
+    color: var(--red);
+}
+
+.summary-card:nth-child(3) {
+    background: var(--green-dark);
+    border-color: var(--green-dark);
+}
+
+.summary-card:nth-child(3)::before {
+    background: #D5A85C;
+}
+
+.summary-card:nth-child(3) span {
+    color: #A9C9BC;
+}
+
+.summary-card:nth-child(3) h3 {
+    color: #FFFFFF;
+}
+
+/* INDICADORES DE COMPARAÇÃO */
+
+.summary-card .comparison-indicator {
+    display: block;
+    margin-top: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.summary-card .comparison-positive {
+    color: #16845B;
+}
+
+.summary-card .comparison-negative {
+    color: #D35454;
+}
+
+.summary-card .comparison-neutral {
+    color: #858585;
+}
+
+.summary-card:nth-child(3) .comparison-positive {
+    color: #A9E5C5;
+}
+
+.summary-card:nth-child(3) .comparison-negative {
+    color: #FFB4B4;
+}
+
+.summary-card:nth-child(3) .comparison-neutral {
+    color: #D0DED8;
+}
+
+/* PAINÉIS */
+
+.dashboard-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+}
+
+.dashboard-panel {
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 27px;
+    box-shadow: var(--shadow);
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.panel-header h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--green-dark);
+}
+
+.panel-header span {
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* GRÁFICOS */
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    width: 100%;
+    margin-bottom: 22px;
+    align-items: stretch;
+}
+
+.chart-container,
+.category-chart-container {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.chart-container {
+    height: 300px;
+}
+
+.category-chart-container {
+    height: 240px;
+    display: flex;
+    justify-content: center;
+}
+
+.chart-container canvas,
+.category-chart-container canvas {
+    display: block;
+    max-width: 100%;
+}
+
+/* LEGENDA DE CATEGORIAS */
+
+.category-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    font-size: 12px;
+    color: var(--text);
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.legend-name {
+    flex: 1;
+    color: var(--text);
+    font-weight: 600;
+}
+
+.legend-value {
+    color: var(--green-dark);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* GRÁFICO SEM DADOS */
+
+.chart-placeholder {
+    min-height: 190px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #F7FAF7;
+    border: 1px dashed #DCE8DF;
+    border-radius: 13px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* TABELA DE TRANSAÇÕES */
+
+.transactions-panel {
+    margin-bottom: 22px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+thead {
+    background: #F7F9F6;
+}
+
+th {
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    padding: 15px;
+    text-align: left;
+}
+
+td {
+    padding: 17px 15px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: #FAFCFA;
+}
+
+/* TABELA — ACABAMENTO PREMIUM */
+
+.transactions-panel table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.transactions-panel thead {
+    background: #F7F9F6;
+}
+
+.transactions-panel th {
+    padding: 17px 15px;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.transactions-panel td {
+    padding: 19px 15px;
+    border-bottom: 1px solid #EEF1ED;
+    transition: background 0.2s ease;
+}
+
+.transactions-panel tbody tr:hover td {
+    background: #F8FBF8;
+}
+
+.transactions-panel tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.transaction-description {
+    font-weight: 700;
+    color: var(--green-dark);
+}
+
+.category-tag {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #F0F4F0;
+    color: #64736B;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.transaction-value {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.transaction-value.income {
+    color: var(--green);
+}
+
+.transaction-value.expense {
+    color: var(--red);
+}
+
+.transaction-date {
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.empty-transactions {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 35px 15px !important;
+}
+
+/* ESTADO VAZIO — CATEGORIAS */
+
+.category-legend.empty-state {
+    min-height: 180px;
+    width: 100%;
+    margin-top: 0;
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: #F8FAF8;
+    border: 1px dashed #DCE8DF;
+    border-radius: 14px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.category-legend.empty-state::before {
+    content: none;
+    display: none;
+}
+
+/* ESTADO VAZIO — FLUXO FINANCEIRO */
+
+.financial-empty-state {
+    min-height: 260px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    gap: 12px;
+}
+
+.financial-empty-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    background: #E8F2EE;
+    color: #16745B;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.financial-empty-state h4 {
+    margin: 4px 0 0;
+    color: #102B27;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.financial-empty-state p {
+    max-width: 340px;
+    margin: 0;
+    color: #87938F;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* RESPONSIVIDADE — TABLETS */
+
+@media (max-width: 1000px) {
+    .sidebar {
+        width: 215px;
+        padding: 28px 16px;
+    }
+
+    .dashboard-main {
+        padding: 32px 25px;
+    }
+
+    .summary-section {
+        gap: 12px;
+    }
+
+    .summary-card {
+        padding: 20px;
+    }
+
+    .charts-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .chart-container {
+        height: 270px;
+    }
+}
+
+/* RESPONSIVIDADE — CELULARES */
+
+@media (max-width: 700px) {
+    .dashboard-page {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 18px;
+    }
+
+    .sidebar-brand {
+        padding: 0 5px 18px;
+    }
+
+    .sidebar-brand h1 {
+        font-size: 25px;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .nav-link {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .nav-link::before {
+        display: none;
+    }
+
+    .logout-button {
+        margin-top: 15px;
+        padding: 10px;
+    }
+
+    .dashboard-main {
+        padding: 27px 17px;
+    }
+
+    .dashboard-header {
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+
+    .dashboard-header h2 {
+        font-size: 24px;
+    }
+
+    .summary-section {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-card {
+        padding: 22px;
+    }
+
+    .dashboard-panel {
+        padding: 20px 15px;
+    }
+
+    .charts-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .chart-container {
+        height: 230px;
+    }
+
+    .category-chart-container {
+        height: 210px;
+    }
+
+    .transactions-panel {
+        overflow: hidden;
+    }
+
+    .transactions-panel .table-container {
+        overflow-x: auto;
+    }
+
+    .transactions-panel th,
+    .transactions-panel td {
+        padding: 14px 12px;
+    }
+}
+
+/* RESPONSIVIDADE — TELAS PEQUENAS */
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 28px 22px;
+    }
+
+    .login-brand h1 {
+        font-size: 40px;
+    }
+
+    .user-label {
+        font-size: 10px;
+        padding: 9px 12px;
+    }
+
+    .panel-header {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .legend-item {
+        font-size: 11px;
+    }
+}
+
+
+/* =========================================
+   MONETRA — PÁGINA DE TRANSAÇÕES
+========================================= */
+
+.transactions-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+}
+
+.transactions-toolbar h1 {
+    color: var(--text);
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.transactions-toolbar p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.primary-button,
+.secondary-button {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.primary-button {
+    background: var(--green);
+    color: white;
+}
+
+.primary-button:hover {
+    background: var(--green-dark);
+    transform: translateY(-1px);
+}
+
+.secondary-button {
+    background: #EEF1EE;
+    color: var(--text);
+}
+
+.secondary-button:hover {
+    background: #E2E8E3;
+}
+
+.transaction-form-panel,
+.transactions-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 18px rgba(16, 43, 39, 0.04);
+}
+
+.transaction-form-panel h2 {
+    font-size: 18px;
+    color: var(--text);
+    margin-bottom: 22px;
+}
+
+.transaction-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.transaction-form-grid .form-group {
+    margin-bottom: 0;
+}
+
+.transaction-form-grid input,
+.transaction-form-grid select,
+.transaction-filters input,
+.transaction-filters select {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--text);
+    font-size: 13px;
+    outline: none;
+}
+
+.transaction-form-grid input:focus,
+.transaction-form-grid select:focus,
+.transaction-filters input:focus,
+.transaction-filters select:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(22, 116, 91, 0.09);
+}
+
+.transaction-form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.transaction-filters {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(130px, 1fr)) auto auto;
+    gap: 12px;
+    align-items: end;
+    margin-bottom: 24px;
+}
+
+.transaction-filters button {
+    min-height: 44px;
+}
+
+.transactions-panel .table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.transactions-panel table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.transactions-panel th {
+    background: #F7F9F7;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: left;
+}
+
+.transactions-panel th,
+.transactions-panel td {
+    padding: 16px 14px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.transactions-panel td {
+    color: var(--text);
+    font-size: 13px;
+}
+
+.transactions-panel tbody tr:hover {
+    background: #FAFCFA;
+}
+
+.transactions-panel .action-button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    margin-right: 10px;
+}
+
+.transactions-panel .action-button.edit {
+    color: var(--green);
+}
+
+.transactions-panel .action-button.delete {
+    color: var(--red);
+}
+
+@media (max-width: 900px) {
+    .transaction-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .transactions-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .transaction-form-grid,
+    .transaction-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .transaction-form-panel,
+    .transactions-panel {
+        padding: 18px;
+    }
+
+    .transaction-form-actions {
+        flex-direction: column;
+    }
+
+    .transaction-form-actions button {
+        width: 100%;
+    }
+}
+
+
+/* =========================================
+   TRANSAÇÕES — REFINAMENTO VISUAL
+========================================= */
+
+.transaction-description {
+    font-weight: 700;
+    color: var(--text);
+}
+
+.transaction-date {
+    color: var(--text-muted) !important;
+    font-size: 12px !important;
+}
+
+.category-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #F0F3F0;
+    color: #52645B;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.transaction-value {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.transaction-value.income {
+    color: #16845C !important;
+}
+
+.transaction-value.expense {
+    color: #D85C5C !important;
+}
+
+.action-button {
+    padding: 7px 10px;
+    border-radius: 7px;
+    transition: background 0.2s ease;
+}
+
+.action-button.edit-button {
+    color: var(--green);
+}
+
+.action-button.edit-button:hover {
+    background: #E4F2EB;
+}
+
+.action-button.delete-button {
+    color: var(--red);
+}
+
+.action-button.delete-button:hover {
+    background: #FCECEC;
+}
+
+.transactions-panel tbody tr {
+    transition: background 0.2s ease;
+}
+
+.transactions-panel tbody tr:hover {
+    background: #F7FAF8;
+}
+
+.transactions-panel .panel-header span {
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #EAF3ED;
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+
+/* =========================================
+   RESUMO FINANCEIRO — TRANSAÇÕES
+========================================= */
+
+.transaction-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 24px 0;
+}
+
+.transaction-summary-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(16, 43, 39, 0.035);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.transaction-summary-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(16, 43, 39, 0.07);
+}
+
+.transaction-summary-card span {
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.transaction-summary-card strong {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+.transaction-summary-card small {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.transaction-summary-card.income {
+    border-top: 3px solid #16845C;
+}
+
+.transaction-summary-card.income strong {
+    color: #16845C;
+}
+
+.transaction-summary-card.expense {
+    border-top: 3px solid #D85C5C;
+}
+
+.transaction-summary-card.expense strong {
+    color: #D85C5C;
+}
+
+.transaction-summary-card.balance {
+    border-top: 3px solid var(--green);
+}
+
+@media (max-width: 750px) {
+    .transaction-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .transaction-summary-card strong {
+        font-size: 22px;
+    }
+}
+
+/* =========================================
+   MONETRA — ORÇAMENTOS
+========================================= */
+
+.budgets-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+}
+
+.budget-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 4px 18px rgba(16, 43, 39, 0.04);
+    min-width: 0;
+}
+
+.budget-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.budget-card-header h3 {
+    color: var(--text);
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.budget-card-header span {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.budget-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 11px !important;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.budget-status.normal {
+    color: #16745B;
+    background: #E4F2EB;
+}
+
+.budget-status.attention {
+    color: #A66A16;
+    background: #FFF2D9;
+}
+
+.budget-status.exceeded {
+    color: #C44747;
+    background: #FCE8E8;
+}
+
+.budget-progress-track {
+    width: 100%;
+    height: 10px;
+    background: #E9EDE9;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.budget-progress-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.budget-card-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 13px;
+}
+
+.budget-card-details span {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.budget-card-details strong {
+    color: var(--text);
+    font-size: 12px;
+}
+
+.budget-card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+}
+
+@media (max-width: 900px) {
+    .budgets-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .budget-card {
+        padding: 17px;
+    }
+
+    .budget-card-header {
+        flex-direction: column;
+    }
+
+    .budget-card-details {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* =========================================
+   MONETRA — CATEGORIAS
+========================================= */
+
+.categories-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.category-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: box-shadow 0.2s ease;
+}
+
+.category-card:hover {
+    box-shadow: 0 4px 16px rgba(16, 43, 39, 0.06);
+}
+
+.category-card-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.category-card-info h4 {
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.category-type {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.category-type.income {
+    color: #16745B;
+    background: #E4F2EB;
+}
+
+.category-type.expense {
+    color: #A66A16;
+    background: #FFF2D9;
+}
+
+.category-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.danger-button {
+    padding: 10px 15px;
+    border: 1px solid #F1D1D1;
+    border-radius: 8px;
+    background: #FCE8E8;
+    color: #C44747;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.danger-button:hover {
+    background: #F8DADA;
+}
+
+.form-message.error {
+    color: #C44747;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.form-message.success {
+    color: #16745B;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+    .category-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .category-card-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+/* =========================================
+   MONETRA — RELATÓRIOS
+========================================= */
+
+.report-results {
+    margin-top: 30px;
+}
+
+.report-results[hidden] {
+    display: none;
+}
+
+.report-results .section-heading {
+    margin-bottom: 20px;
+}
+
+.report-results .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.report-results .summary-card strong {
+    display: block;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(21px, 2vw, 29px);
+    font-weight: 800;
+    color: var(--green-dark);
+    margin-top: 17px;
+    overflow-wrap: anywhere;
+}
+
+.report-results .summary-card:nth-child(2) strong {
+    color: var(--red);
+}
+
+.report-results .summary-card:nth-child(3) strong {
+    color: white;
+}
+
+.report-results .summary-card:nth-child(3) span {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.report-results .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 25px;
+    box-shadow: var(--shadow);
+}
+
+.report-category-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.report-category-item:last-child {
+    border-bottom: none;
+}
+
+.report-category-item strong {
+    color: var(--text);
+}
+
+.report-category-item span {
+    color: var(--green);
+    font-weight: 700;
+}
+
+.report-message {
+    margin-top: 14px;
+    font-size: 13px;
+}
+
+@media (max-width: 768px) {
+    .report-results .summary-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   MONETRA — DETALHES DOS RELATÓRIOS
+========================================= */
+
+.report-category-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.report-category-item > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.report-category-item small {
+    display: block;
+    margin-top: 6px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.report-category-progress {
+    width: 100%;
+    height: 7px;
+    margin-top: 10px;
+    background: var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.report-category-progress-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.comparison-panel {
+    margin-top: 30px;
+}
+
+.comparison-panel .form-group select,
+.comparison-panel .form-group input {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    outline: none;
+    background: #FAFBF9;
+    color: var(--text);
+}
+
+.comparison-panel .form-group select:focus,
+.comparison-panel .form-group input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(22, 116, 91, 0.10);
+}
+
+.comparison-periods {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+}
+
+.comparison-period-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.comparison-period-card h4 {
+    color: var(--green-dark);
+    font-size: 16px;
+}
+
+.comparison-period-card p {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.comparison-period-card span {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.comparison-period-card strong {
+    color: var(--green);
+    font-size: 16px;
+}
+
+@media (max-width: 768px) {
+    .comparison-periods {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .report-category-item {
+        align-items: flex-start;
+    }
+}
+
+/* =========================================
+   MONETRA — PAINÉIS E FORMULÁRIOS DE RELATÓRIOS
+========================================= */
+
+.content-section > .panel,
+.content-section .comparison-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+}
+
+.content-section .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.content-section .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.content-section .form-group label {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.content-section .form-group input,
+.content-section .form-group select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    outline: none;
+    background: #FAFBF9;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.content-section .form-group input:focus,
+.content-section .form-group select:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(22, 116, 91, 0.10);
+}
+
+.content-section .form-message {
+    margin-top: 14px;
+}
+
+.content-section .report-results {
+    margin-top: 30px;
+}
+
+.content-section #comparisonResults {
+    margin-top: 24px;
+}
+
+@media (max-width: 768px) {
+    .content-section .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .content-section > .panel,
+    .content-section .comparison-panel {
+        padding: 20px;
+    }
+}
