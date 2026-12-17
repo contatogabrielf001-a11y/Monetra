@@ -1,4 +1,3 @@
-
 package monetra.config;
 
 import jakarta.servlet.DispatcherType;
@@ -43,18 +42,18 @@ public class SecurityConfig {
                 .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
 
                 .requestMatchers(
-               HttpMethod.GET,
-               "/",
-               "/index.html",
-               "/login.html",
-               "/transacoes.html",
-               "/orcamentos.html",
-               "/categorias.html",
-               "/relatorios.html",
-               "/css/**",
-               "/js/**",
-               "/assets/**"
-               ).permitAll()
+                 HttpMethod.GET,
+                 "/",
+                 "/index.html",
+                 "/login.html",
+                 "/transacoes.html",
+                 "/orcamentos.html",
+                 "/categorias.html",
+                 "/relatorios.html",
+                 "/css/**",
+                 "/js/**",
+                 "/assets/**"
+                ).permitAll()
 
                 // Cadastro e login públicos
                 .requestMatchers(HttpMethod.POST, "/usuarios").permitAll()

@@ -1759,3 +1759,28 @@ tbody tr:hover {
         padding: 20px;
     }
 }
+
+/* =========================================
+   MONETRA — AJUSTE DOS FILTROS DE ORÇAMENTOS
+========================================= */
+
+.budget-filters {
+    grid-template-columns: minmax(180px, 1fr) minmax(180px, 1fr) 180px;
+    align-items: end;
+    gap: 14px;
+}
+
+.budget-filters .form-group {
+    margin-bottom: 0;
+}
+
+.budget-filters button {
+    width: 100%;
+    min-height: 44px;
+}
+
+@media (max-width: 600px) {
+    .budget-filters {
+        grid-template-columns: 1fr;
+    }
+}
